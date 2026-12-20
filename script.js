@@ -22,35 +22,10 @@
  */
 
 import { createShape } from "./shape.js";
-
-//---------- Make 7 x 4 grid --------------
-//Let's setup the lines that will go across horizontally
-for (let i = 1; i < 4; i++) {
-  //should only run 3 times and that's it
-  let linename = "Horizontal" + i;
-  linename = createShape("rectangle");
-  linename.setRoundedness(0);
-  linename.setPosition(0, i / 4);
-  linename.setSize(innerWidth, 5);
-  linename.setColour(360, 100, 0, 0.05);
-}
-//Let's do the same vertically
-for (let i = 1; i < 7; i++) {
-  //should only run 6 times and that's it
-  let linename = "Vertical" + i;
-  linename = createShape("rectangle");
-  linename.setRoundedness(0);
-  linename.setPosition(i / 7, 0);
-  linename.setSize(5, innerHeight);
-  linename.setColour(360, 100, 0, 0.05);
-}
-
 // ---------- Settings ----------
 // Settings variables should contain all of the "fixed" parts of your programs
 // For example: which notes you can play, how fast things move, the tempo.
 //const note = "C4"; // the note played when the pointer goes down
-const circle = createShape("circle"); // this used to be in the setup() but moved it here so
-// i could manipulate the shape in my functions.
 
 // ---------- State Cursor ----------
 // State variables are the parts of your program that change over time.
@@ -68,8 +43,10 @@ let rawY;
 let rawX;
 
 //----------- State Shape
-circle.setPosition(0.5, 0.5); //initial position
-let shapeState = "0"; //we'll use 0 as the big state, 1 as the medium, and 2 as the small state
+const circle = createShape("circle"); //Tried moving this like you asked for in the grading but it didn't wish to
+// work in the preview at least. the circle wouldn't load and nothing would play + the lines wouldn't even load
+
+let shapeState = 0; //we'll use 0 as the big state, 1 as the medium, and 2 as the small state
 let shapeSize = 100;
 let newShapeSize = 100;
 let isMoving = false;
@@ -304,16 +281,14 @@ function pointerMove(event) {
       }
 
       //Let's make the velocity change the volume
-      if (trueAverageSpeed > 70 && trueAverageSpeed < 170 ) {
-        newVolume = (
-          1 - (trueAverageSpeed - 70) / ((170 - 70)) * 0.75 //this makes it so we'll have a value between 1 --> 0.25, the greater the numerator, (average - 70), the smaller the returned value
-        );
-      } else if (trueAverageSpeed <= 70){
+      if (trueAverageSpeed > 70 && trueAverageSpeed < 170) {
+        newVolume = 1 - ((trueAverageSpeed - 70) / (170 - 70)) * 0.75; //this makes it so we'll have a value between 1 --> 0.25, the greater the numerator, (average - 70), the smaller the returned value
+      } else if (trueAverageSpeed <= 70) {
         newVolume = 1;
       } else if (trueAverageSpeed >= 170) {
         newVolume = 0.25;
       }
-      console.log (newVolume);
+      console.log(newVolume);
     }
   }
 
@@ -327,10 +302,30 @@ function pointerMove(event) {
 function setup() {
   update(); // start the update loop
   use(); // start the use loop
+  //---------- Make 7 x 4 grid --------------
+  //Let's setup the lines that will go across horizontally
+  for (let i = 1; i < 4; i++) {
+    //should only run 3 times and that's it
+    let linename = "Horizontal" + i;
+    linename = createShape("rectangle");
+    linename.setRoundedness(0);
+    linename.setPosition(0, i / 4);
+    linename.setSize(innerWidth, 5);
+    linename.setColour(360, 100, 0, 0.05);
+  }
+  //Let's do the same vertically
+  for (let i = 1; i < 7; i++) {
+    //should only run 6 times and that's it
+    let linename = "Vertical" + i;
+    linename = createShape("rectangle");
+    linename.setRoundedness(0);
+    linename.setPosition(i / 7, 0);
+    linename.setSize(5, innerHeight);
+    linename.setColour(360, 100, 0, 0.05);
+  }
 
-  // Example: a shape near the middle of the window. Replace it with your own.
-  //const example = createShape("example");
-  //example.setPosition(0.5, 0.5);
+  //put the circle in the middle
+  circle.setPosition(0.5, 0.5); //initial position
 
   // Put your event listener code here
   window.addEventListener("pointerdown", pointerDown); // listening for when we press with any mousebutton or pen
